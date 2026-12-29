@@ -1,0 +1,248 @@
+/* ==========================================================================
+   TLEC — Pop-up de Consentimiento de Cookies (Transparente y Editable)
+   ========================================================================== */
+
+.cookie-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-color: rgba(20, 29, 18, 0.54);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(1rem, 3vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-out-expo), visibility 300ms;
+}
+
+.cookie-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cookie-dialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background-color: var(--tlec-ivory);
+  color: var(--tlec-ink-950);
+  border: 1px solid rgba(23, 26, 21, 0.22);
+  border-top: 3px solid var(--tlec-green-500);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: 0 24px 60px rgba(15, 20, 14, 0.34);
+  transform: translateY(18px);
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.cookie-backdrop.is-open .cookie-dialog {
+  transform: translateY(0);
+}
+
+.cookie-dialog__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.cookie-dialog__desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--tlec-ink-700);
+  margin-bottom: 1.15rem;
+}
+
+.cookie-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.cookie-group {
+  border: 1px solid rgba(23, 26, 21, 0.14);
+  background-color: var(--tlec-kraft-100);
+  padding: 0.9rem 1rem;
+}
+
+.cookie-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.cookie-group__title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+}
+
+.cookie-group__status {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--tlec-ink-500);
+}
+
+.cookie-group__text {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--tlec-ink-700);
+}
+
+.cookie-group__list {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(23, 26, 21, 0.1);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--tlec-ink-700);
+}
+
+.cookie-group__list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--tlec-ink-950);
+  background-color: rgba(23, 26, 21, 0.07);
+  padding: 0.1rem 0.35rem;
+}
+
+.cookie-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+}
+
+.cookie-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tlec-green-500);
+  cursor: pointer;
+}
+
+.cookie-dialog__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .cookie-dialog__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cookie-dialog__save {
+    grid-column: 1 / -1;
+  }
+}
+
+.cookie-dialog__actions .btn {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* Modal legal reutilizable (Términos y Condiciones / Políticas de Privacidad) */
+.legal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background-color: rgba(20, 29, 18, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out-expo), visibility 260ms;
+}
+
+.legal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.legal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  background-color: var(--tlec-ivory);
+  color: var(--tlec-ink-950);
+  border: 1px solid rgba(23, 26, 21, 0.22);
+  border-top: 3px solid var(--tlec-green-500);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  box-shadow: 0 24px 60px rgba(15, 20, 14, 0.36);
+}
+
+.legal-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(23, 26, 21, 0.12);
+}
+
+.legal-dialog__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.legal-dialog__close {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(23, 26, 21, 0.2);
+  color: var(--tlec-ink-950);
+  flex-shrink: 0;
+  transition: background-color 200ms var(--ease-smooth), color 200ms var(--ease-smooth);
+}
+
+.legal-dialog__close:hover {
+  background-color: var(--tlec-ink-950);
+  color: var(--tlec-ivory);
+}
+
+.legal-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--tlec-ink-700);
+}
+
+.legal-dialog__body h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+  margin-top: 0.35rem;
+}

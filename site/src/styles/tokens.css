@@ -1,0 +1,55 @@
+/* ==========================================================================
+   TLEC — Design Tokens (Identidad Tarjeta Kraft + Video Introductorio)
+   ========================================================================== */
+
+:root {
+  /* Marca TLEC — Verde Circular */
+  --tlec-green-600: #466d12;
+  --tlec-green-500: #5f8e1a;
+  --tlec-green-400: #6d9f1f;
+  --tlec-green-300: #8ec82d;
+  --tlec-green-200: #a9dd4d;
+  --tlec-forest-950: #141d12;
+  --tlec-forest-900: #1b2a13;
+  --tlec-forest-800: #253b14;
+
+  /* Papel Kraft Reciclado (Tarjeta de presentación) */
+  --tlec-kraft-700: #776042;
+  --tlec-kraft-500: #9d8462;
+  --tlec-kraft-300: #cfc0a5;
+  --tlec-kraft-200: #e5d8c1;
+  --tlec-kraft-100: #efe6d5;
+
+  /* Superficies neutras y tinta */
+  --tlec-ivory: #f6f2e9;
+  --tlec-white: #fcfaf5;
+  --tlec-ink-950: #171a15;
+  --tlec-ink-900: #1f231c;
+  --tlec-ink-700: #3c4238;
+  --tlec-ink-500: #5c6257;
+
+  /* Acento cálido del amanecer (puente cromático del video) */
+  --tlec-sun: #d4b054;
+
+  /* Tipografía */
+  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Layout & Escala */
+  --nav-height: 76px;
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-sharp: 2px;
+  --radius-sm: 4px;
+
+  /* Movimiento */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-theme: 360ms var(--ease-smooth);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 66px;
+  }
+}

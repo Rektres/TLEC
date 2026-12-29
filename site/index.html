@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TLEC — Trabajando la Economía Circular. Gestión responsable, valorización y reintegración productiva en Chile."
+    />
+    <meta name="theme-color" content="#141d12" />
+    <title>TLEC — Trabajando la Economía Circular</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/tlec-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/navbar.css" />
+    <link rel="stylesheet" href="src/styles/intro.css" />
+    <link rel="stylesheet" href="src/styles/sections.css" />
+    <link rel="stylesheet" href="src/styles/cookies.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         INTRO EN VIDEO (Primera visita o a solicitud del usuario)
+         ==================================================================== -->
+    <div
+      id="intro-overlay"
+      class="intro-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video introductorio de TLEC"
+    >
+      <video
+        id="intro-video"
+        class="intro-overlay__video"
+        playsinline
+        muted
+        preload="auto"
+        poster="assets/img/hero-hills.jpg"
+      >
+        <source src="assets/video/tlec-intro.mp4" type="video/mp4" />
+      </video>
+
+      <div class="intro-overlay__scrim" aria-hidden="true"></div>
+
+      <div class="intro-overlay__controls">
+        <span class="intro-overlay__brand-label">TLEC · Trabajando la Economía Circular</span>
+
+        <div class="intro-overlay__actions">
+          <button
+            id="intro-audio"
+            type="button"
+            class="intro-btn"
+            aria-pressed="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="intro-audio-label">Activar sonido</span>
+          </button>
+
+          <button id="intro-skip" type="button" class="intro-btn intro-btn--skip">
+            <span>Entrar al sitio</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="intro-overlay__progress" aria-hidden="true">
+        <div id="intro-progress-fill" class="intro-overlay__progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         NAVBAR DINÁMICO (adapta fondo, contraste y logo según sección visible)
+         ==================================================================== -->
+    <header id="site-nav" class="site-nav is-hidden-intro" data-theme="hero">
+      <div class="container site-nav__inner">
+        <a href="#inicio" class="site-nav__brand" aria-label="TLEC Inicio">
+          <svg class="tlec-logo" viewBox="0 0 212 86" role="img" aria-label="TLEC">
+            <path
+              class="logo-green"
+              d="M36 67 C14 64 5 46 8 28 C12 10 29 2 47 5 C57 7 65 13 70 21 L77 15 L77 32 L59 30 L64 25 C60 19 53 14 45 13 C31 11 19 18 16 30 C13 43 21 56 36 59 Z"
+            />
+            <path
+              class="logo-green"
+              d="M77 27 L174 27 C192 27 204 38 204 52 C204 66 192 75 175 75 L154 75 C149 75 147 68 154 68 L174 68 C186 68 195 61 195 52 C195 42 186 35 174 35 L77 35 Z"
+            />
+            <g class="logo-ink">
+              <path d="M27 27 H63 V35 H50 V75 H40 V35 H27 Z" />
+              <rect x="69" y="25" width="10" height="50" rx="2" />
+              <path d="M108 42 C121 42 130 50 130 62 V65 H96 C97 70 102 73 109 73 C114 73 118 71 121 68 L127 73 C122 78 116 80 108 80 C94 80 86 71 86 61 C86 50 94 42 108 42 Z M96 58 H120 C119 52 115 49 108 49 C102 49 97 52 96 58 Z" />
+              <path d="M161 42 C169 42 175 45 179 51 L171 56 C168 52 165 50 161 50 C153 50 148 55 148 61 C148 68 153 72 161 72 C165 72 169 70 172 67 L179 72 C175 77 169 80 161 80 C147 80 138 72 138 61 C138 50 147 42 161 42 Z" />
+            </g>
+          </svg>
+          <span class="site-nav__tagline">Trabajando la Economía Circular</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul class="site-nav__links">
+            <li><a class="site-nav__link is-active" href="#inicio" data-section="inicio" aria-current="location">Inicio</a></li>
+            <li><a class="site-nav__link" href="#proposito" data-section="proposito">Propósito</a></li>
+            <li><a class="site-nav__link" href="#desafio" data-section="desafio">Desafío</a></li>
+            <li><a class="site-nav__link" href="#ciclo" data-section="ciclo">Ciclo Circular</a></li>
+            <li><a class="site-nav__link" href="#contacto" data-section="contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="nav-toggle"
+          type="button"
+          class="site-nav__toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menú"
+        >
+          <span class="site-nav__toggle-bar"></span>
+          <span class="site-nav__toggle-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menú móvil (hereda el tema dinámico del navbar) -->
+    <div id="mobile-drawer" class="mobile-drawer" data-theme="hero" aria-hidden="true">
+      <ul class="mobile-drawer__list">
+        <li><a href="#inicio" class="mobile-drawer__link">Inicio</a></li>
+        <li><a href="#proposito" class="mobile-drawer__link">Propósito</a></li>
+        <li><a href="#desafio" class="mobile-drawer__link">Desafío</a></li>
+        <li><a href="#ciclo" class="mobile-drawer__link">Ciclo Circular</a></li>
+        <li><a href="#contacto" class="mobile-drawer__link">Contacto</a></li>
+      </ul>
+
+      <div class="mobile-drawer__footer">
+        <button type="button" class="mobile-drawer__action" data-replay-intro>
+          Ver video introductorio
+        </button>
+        <span>www.tlec.cl</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL — PÁGINA DE INICIO (5 pantallas completas 100dvh)
+         ==================================================================== -->
+    <main id="main-content">
+      <!-- 01. HERO / PORTADA -->
+      <section id="inicio" class="screen-section hero" data-nav-theme="hero">
+        <div class="hero__media" aria-hidden="true">
+          <img
+            src="assets/img/hero-hills.jpg"
+            alt=""
+            class="hero__bg"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="hero__veil"></div>
+        </div>
+
+        <div class="container hero__content">
+          <h1 class="hero__title">Trabajando la economía circular desde la acción real.</h1>
+          <p class="hero__lead">
+            En TLEC transformamos el ciclo de vida de los recursos y residuos tecnológicos
+            para reincorporarlos a procesos productivos sostenibles en Chile.
+          </p>
+          <div class="hero__actions">
+            <a href="#proposito" class="btn btn--primary">Conocer nuestra visión</a>
+            <a href="#contacto" class="btn btn--outline-light">Conversar con TLEC</a>
+          </div>
+        </div>
+
+        <div class="container hero__bottom">
+          <button type="button" class="hero__replay" data-replay-intro>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Ver video de introducción</span>
+          </button>
+
+          <a href="#proposito" class="hero__scroll">
+            <span>Explorar</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M19 12l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02. PROPÓSITO (Papel Kraft Reciclado) -->
+      <section id="proposito" class="screen-section purpose" data-nav-theme="kraft">
+        <div class="container split-grid">
+          <div>
+            <h2 class="section-title">Del descarte lineal al valor continuo.</h2>
+            <p class="section-body purpose__body">
+              El modelo tradicional de extraer, fabricar y desechar agota los materiales
+              y multiplica el impacto ambiental. En TLEC trabajamos junto a empresas y
+              organizaciones para extender la vida útil de los recursos y cerrar cada ciclo
+              con trazabilidad y criterio técnico.
+            </p>
+
+            <div class="purpose__pillars">
+              <div>
+                <h3 class="pillar__title">Reducción en origen</h3>
+                <p class="pillar__text">
+                  Diagnóstico operativo para disminuir mermas y proyectar la recuperación
+                  antes de que el material se convierta en desecho.
+                </p>
+              </div>
+              <div>
+                <h3 class="pillar__title">Reintegración productiva</h3>
+                <p class="pillar__text">
+                  Priorizamos reparación, reutilización y valorización para devolver
+                  materias primas y componentes a la cadena de valor.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-frame">
+            <img
+              src="assets/img/circular-infinity-light.jpg"
+              alt="Transición de un modelo agotado hacia un ciclo verde regenerativo"
+              class="editorial-frame__img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. EL DESAFÍO RAEE (Tinta Grafito / Carbón) -->
+      <section id="desafio" class="screen-section challenge" data-nav-theme="charcoal">
+        <div class="container split-grid">
+          <div>
+            <h2 class="section-title">Residuos electrónicos que todavía tienen futuro.</h2>
+            <p class="section-body challenge__body">
+              Equipos en desuso, fuentes de poder, periféricos y componentes industriales
+              concentran materiales valiosos y elementos que requieren manejo especializado.
+              Gestionarlos adecuadamente protege el entorno y libera valor oculto.
+            </p>
+
+            <ul class="challenge__list">
+              <li class="challenge__item">
+                Evaluación y clasificación de equipamiento eléctrico y electrónico en desuso.
+              </li>
+              <li class="challenge__item">
+                Separación responsable de piezas reutilizables, metales y materiales recuperables.
+              </li>
+              <li class="challenge__item">
+                Disposición controlada de fracciones residuales bajo enfoque de mínimo descarte.
+              </li>
+            </ul>
+          </div>
+
+          <div class="challenge__media-grid">
+            <img
+              src="assets/img/ewaste-wall.jpg"
+              alt="Componentes informáticos y fuentes de poder recuperados para gestión circular"
+              class="challenge__photo-main"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="challenge__photo-row">
+              <img
+                src="assets/img/ewaste-bin.jpg"
+                alt="Equipos computacionales desechados esperando valorización"
+                class="challenge__photo-sub"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="challenge__note">
+                <p class="challenge__note-text">
+                  Cada componente recuperado evita nueva extracción y reduce la presión sobre rellenos sanitarios.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. MODELO CIRCULAR (Verde Bosque TLEC) -->
+      <section id="ciclo" class="screen-section cycle" data-nav-theme="forest">
+        <div class="container">
+          <div class="cycle__header">
+            <div>
+              <h2 class="section-title">Cuatro etapas para cerrar el ciclo.</h2>
+            </div>
+            <p class="cycle__lead">
+              Acompañamos el recorrido completo desde la recolección y el diagnóstico hasta
+              la recuperación de materiales, manteniendo el foco en eficiencia y transparencia.
+            </p>
+          </div>
+
+          <div class="cycle__layout">
+            <div class="cycle__steps">
+              <article class="cycle-step">
+                <h3 class="cycle-step__title">Recolección y diagnóstico</h3>
+                <p class="cycle-step__desc">
+                  Levantamiento ordenado en terreno para identificar volúmenes, estado y potencial de recuperación.
+                </p>
+              </article>
+
+              <article class="cycle-step">
+                <h3 class="cycle-step__title">Reutilización y reparación</h3>
+                <p class="cycle-step__desc">
+                  Extensión de la vida útil de equipos y partes funcionales antes de pasar a desensamble.
+                </p>
+              </article>
+
+              <article class="cycle-step">
+                <h3 class="cycle-step__title">Valorización y reciclado</h3>
+                <p class="cycle-step__desc">
+                  Segregación fina de materiales para reincorporarlos como insumos secundarios de calidad.
+                </p>
+              </article>
+
+              <article class="cycle-step">
+                <h3 class="cycle-step__title">Reincorporación y trazabilidad</h3>
+                <p class="cycle-step__desc">
+                  Cierre del proceso con respaldo documental y retorno de valor a nuevas cadenas productivas.
+                </p>
+              </article>
+            </div>
+
+            <figure class="cycle__visual">
+              <img
+                src="assets/img/circular-infinity-dark.jpg"
+                alt="Representación del ciclo continuo de economía circular de TLEC"
+                class="cycle__img"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cycle__caption">
+                Economía circular continua: menos desechos residuales, mayor aprovechamiento de materias primas.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. CIERRE, CONTACTO Y FOOTER COMPLETO (Marfil Natural) -->
+      <section id="contacto" class="screen-section closing" data-nav-theme="ivory">
+        <div class="container closing__main">
+          <div>
+            <h2 class="section-title">Impulsemos una operación más circular.</h2>
+            <p class="section-body closing__body">
+              Esta es la base oficial de inicio de TLEC. Si buscas estructurar una gestión
+              circular para tu empresa, coordinar una presentación o conocer nuestros próximos
+              servicios, conversemos directamente.
+            </p>
+
+            <div class="closing__actions">
+              <a href="mailto:contacto@tlec.cl" class="btn btn--dark">Escribir a contacto@tlec.cl</a>
+              <button type="button" class="btn btn--outline-dark" data-replay-intro>
+                Volver a ver el video
+              </button>
+            </div>
+          </div>
+
+          <aside class="closing__card" aria-label="Tarjeta institucional de TLEC">
+            <svg class="closing__card-logo" viewBox="0 0 212 86" role="img" aria-label="TLEC">
+              <path
+                class="logo-green"
+                d="M36 67 C14 64 5 46 8 28 C12 10 29 2 47 5 C57 7 65 13 70 21 L77 15 L77 32 L59 30 L64 25 C60 19 53 14 45 13 C31 11 19 18 16 30 C13 43 21 56 36 59 Z"
+              />
+              <path
+                class="logo-green"
+                d="M77 27 L174 27 C192 27 204 38 204 52 C204 66 192 75 175 75 L154 75 C149 75 147 68 154 68 L174 68 C186 68 195 61 195 52 C195 42 186 35 174 35 L77 35 Z"
+              />
+              <g class="logo-ink">
+                <path d="M27 27 H63 V35 H50 V75 H40 V35 H27 Z" />
+                <rect x="69" y="25" width="10" height="50" rx="2" />
+                <path d="M108 42 C121 42 130 50 130 62 V65 H96 C97 70 102 73 109 73 C114 73 118 71 121 68 L127 73 C122 78 116 80 108 80 C94 80 86 71 86 61 C86 50 94 42 108 42 Z M96 58 H120 C119 52 115 49 108 49 C102 49 97 52 96 58 Z" />
+                <path d="M161 42 C169 42 175 45 179 51 L171 56 C168 52 165 50 161 50 C153 50 148 55 148 61 C148 68 153 72 161 72 C165 72 169 70 172 67 L179 72 C175 77 169 80 161 80 C147 80 138 72 138 61 C138 50 147 42 161 42 Z" />
+              </g>
+            </svg>
+
+            <p class="closing__card-tagline">Trabajando la Economía Circular</p>
+
+            <div class="closing__details">
+              <div class="closing__detail-row">
+                <span class="closing__detail-label">Sitio web</span>
+                <span class="closing__detail-value">www.tlec.cl</span>
+              </div>
+              <div class="closing__detail-row">
+                <span class="closing__detail-label">Correo</span>
+                <a class="closing__detail-value" href="mailto:contacto@tlec.cl">contacto@tlec.cl</a>
+              </div>
+              <div class="closing__detail-row">
+                <span class="closing__detail-label">Ubicación</span>
+                <span class="closing__detail-value">Chile</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="container site-footer">
+          <div class="site-footer__grid">
+            <div>
+              <svg class="site-footer__logo" viewBox="0 0 212 86" role="img" aria-label="TLEC">
+                <path
+                  class="logo-green"
+                  d="M36 67 C14 64 5 46 8 28 C12 10 29 2 47 5 C57 7 65 13 70 21 L77 15 L77 32 L59 30 L64 25 C60 19 53 14 45 13 C31 11 19 18 16 30 C13 43 21 56 36 59 Z"
+                />
+                <path
+                  class="logo-green"
+                  d="M77 27 L174 27 C192 27 204 38 204 52 C204 66 192 75 175 75 L154 75 C149 75 147 68 154 68 L174 68 C186 68 195 61 195 52 C195 42 186 35 174 35 L77 35 Z"
+                />
+                <g class="logo-ink">
+                  <path d="M27 27 H63 V35 H50 V75 H40 V35 H27 Z" />
+                  <rect x="69" y="25" width="10" height="50" rx="2" />
+                  <path d="M108 42 C121 42 130 50 130 62 V65 H96 C97 70 102 73 109 73 C114 73 118 71 121 68 L127 73 C122 78 116 80 108 80 C94 80 86 71 86 61 C86 50 94 42 108 42 Z M96 58 H120 C119 52 115 49 108 49 C102 49 97 52 96 58 Z" />
+                  <path d="M161 42 C169 42 175 45 179 51 L171 56 C168 52 165 50 161 50 C153 50 148 55 148 61 C148 68 153 72 161 72 C165 72 169 70 172 67 L179 72 C175 77 169 80 161 80 C147 80 138 72 138 61 C138 50 147 42 161 42 Z" />
+                </g>
+              </svg>
+              <p class="site-footer__brand-text">
+                Trabajando la Economía Circular en Chile. Soluciones sostenibles para cerrar ciclos productivos.
+              </p>
+            </div>
+
+            <nav aria-label="Mapa del sitio">
+              <h3 class="site-footer__heading">Mapa del sitio</h3>
+              <ul class="site-footer__list site-footer__sitemap">
+                <li><a class="site-footer__link" href="#inicio">Inicio</a></li>
+                <li><a class="site-footer__link" href="#proposito">Propósito</a></li>
+                <li><a class="site-footer__link" href="#desafio">Desafío</a></li>
+                <li><a class="site-footer__link" href="#ciclo">Ciclo Circular</a></li>
+                <li><a class="site-footer__link" href="#contacto">Contacto</a></li>
+                <li>
+                  <button type="button" class="site-footer__link" data-replay-intro>
+                    Video introductorio
+                  </button>
+                </li>
+              </ul>
+            </nav>
+
+            <div>
+              <h3 class="site-footer__heading">Redes de contacto</h3>
+              <ul class="site-footer__list">
+                <li>
+                  <a
+                    class="site-footer__link"
+                    href="https://www.linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                    <span>LinkedIn</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="site-footer__link"
+                    href="https://www.instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                      <circle cx="12" cy="12" r="4.2" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Instagram</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="site-footer__link" href="mailto:contacto@tlec.cl">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="M22 6l-10 7L2 6" />
+                    </svg>
+                    <span>contacto@tlec.cl</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="site-footer__legal">
+            <span>© 2026 TLEC · www.tlec.cl</span>
+            <div class="site-footer__legal-links">
+              <button type="button" class="site-footer__legal-btn" data-open-modal="modal-terms">
+                Términos y condiciones
+              </button>
+              <button type="button" class="site-footer__legal-btn" data-open-modal="modal-privacy">
+                Políticas de privacidad
+              </button>
+              <button type="button" class="site-footer__legal-btn" data-open-cookies>
+                Configurar cookies
+              </button>
+            </div>
+          </div>
+
+          <p class="site-footer__credit">
+            <span>Creado con amor por <strong>Aracorn</strong></span>
+            <svg class="site-footer__heart" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="corazón">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         MODALES LEGALES (Términos y Condiciones / Políticas de Privacidad)
+         ==================================================================== -->
+    <div
+      id="modal-terms"
+      class="legal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="terms-title"
+      aria-hidden="true"
+    >
+      <div class="legal-dialog">
+        <div class="legal-dialog__head">
+          <h2 id="terms-title" class="legal-dialog__title">Términos y condiciones</h2>
+          <button type="button" class="legal-dialog__close" data-close-modal aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="legal-dialog__body">
+          <p>
+            El presente sitio web pertenece a <strong>TLEC — Trabajando la Economía Circular</strong>
+            (<code>www.tlec.cl</code>) y tiene carácter informativo respecto a su propuesta y líneas de trabajo.
+          </p>
+          <h3>Uso del contenido</h3>
+          <p>
+            Los textos, logotipos, piezas gráficas y material audiovisual exhibidos en este sitio son de titularidad
+            o uso autorizado por TLEC. Queda prohibida su reproducción comercial sin autorización previa.
+          </p>
+          <h3>Enlaces externos y disponibilidad</h3>
+          <p>
+            Los enlaces hacia redes sociales externas (LinkedIn e Instagram) redirigen a plataformas de terceros
+            sujetas a sus propios términos. TLEC puede actualizar el contenido de este sitio en cualquier momento.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="modal-privacy"
+      class="legal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-title"
+      aria-hidden="true"
+    >
+      <div class="legal-dialog">
+        <div class="legal-dialog__head">
+          <h2 id="privacy-title" class="legal-dialog__title">Políticas de privacidad</h2>
+          <button type="button" class="legal-dialog__close" data-close-modal aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="legal-dialog__body">
+          <p>
+            En <strong>TLEC</strong> respetamos tu privacidad y aplicamos transparencia en el uso de datos y cookies
+            dentro de <code>www.tlec.cl</code>.
+          </p>
+          <h3>Cookies y preferencias</h3>
+          <p>
+            Utilizamos cookies estrictamente esenciales para recordar tu decisión de consentimiento y registrar la
+            primera visualización del video introductorio. Las cookies no esenciales solo se activan si las autorizas
+            expresamente, y puedes rechazarlas o revocarlas en cualquier momento desde "Configurar cookies".
+          </p>
+          <h3>Contacto directo</h3>
+          <p>
+            Si nos escribes voluntariamente por correo electrónico a <strong>contacto@tlec.cl</strong>, tus datos
+            serán utilizados únicamente para responder tu consulta comercial o institucional.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         POP-UP DE CONSENTIMIENTO DE COOKIES
+         ==================================================================== -->
+    <div
+      id="cookie-backdrop"
+      class="cookie-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookie-title"
+      aria-hidden="true"
+    >
+      <div class="cookie-dialog">
+        <h2 id="cookie-title" class="cookie-dialog__title">Uso de cookies en este sitio</h2>
+        <p class="cookie-dialog__desc">
+          Te informamos exactamente qué cookies guardamos en tu navegador. Puedes aceptar
+          todas o rechazar las cookies no esenciales en cualquier momento.
+        </p>
+
+        <div class="cookie-groups">
+          <div class="cookie-group">
+            <div class="cookie-group__head">
+              <h3 class="cookie-group__title">Cookies esenciales</h3>
+              <span class="cookie-group__status">Activas</span>
+            </div>
+            <p class="cookie-group__text">
+              Necesarias para recordar tu elección de privacidad y evitar que el video de entrada
+              se repita automáticamente después de tu primera visita.
+            </p>
+            <ul class="cookie-group__list">
+              <li><code>tlec_cookie_consent</code> — Guarda tu decisión de cookies (180 días).</li>
+              <li><code>tlec_intro_seen</code> — Registra que ya viste el video de inicio (30 días).</li>
+            </ul>
+          </div>
+
+          <div class="cookie-group">
+            <div class="cookie-group__head">
+              <h3 class="cookie-group__title">Cookies no esenciales</h3>
+              <label class="cookie-toggle">
+                <input id="cookie-non-essential" type="checkbox" />
+                <span>Permitir</span>
+              </label>
+            </div>
+            <p class="cookie-group__text">
+              Opcionales para recordar preferencias adicionales y habilitar futuras métricas
+              anónimas de mejora del sitio. Si las rechazas, no se almacenan ni se activan.
+            </p>
+            <ul class="cookie-group__list">
+              <li><code>tlec_video_audio</code> — Recuerda tu preferencia de audio del video (90 días).</li>
+              <li><code>tlec_analytics_optin</code> — Habilita medición anónima de rendimiento (90 días).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cookie-dialog__actions">
+          <button id="cookie-reject" type="button" class="btn btn--outline-dark">
+            Rechazar no esenciales
+          </button>
+          <button id="cookie-accept-all" type="button" class="btn btn--primary">
+            Aceptar todas
+          </button>
+          <button id="cookie-save" type="button" class="btn btn--dark cookie-dialog__save">
+            Guardar selección actual
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="src/scripts/main.js"></script>
+  </body>
+</html>

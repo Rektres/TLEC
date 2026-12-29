@@ -1,0 +1,141 @@
+/* ==========================================================================
+   TLEC — Capa de Video Introductorio + Transición a la Web Real
+   ========================================================================== */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 200;
+  background-color: var(--tlec-forest-950);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 950ms var(--ease-out-expo),
+    visibility 950ms var(--ease-out-expo),
+    transform 950ms var(--ease-out-expo);
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.intro-overlay__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--tlec-forest-950);
+}
+
+.intro-overlay__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 29, 18, 0.72) 0%,
+    rgba(20, 29, 18, 0.14) 28%,
+    rgba(20, 29, 18, 0.08) 70%,
+    rgba(20, 29, 18, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.intro-overlay__controls {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.5rem, 4vh, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 2;
+}
+
+.intro-overlay__brand-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(252, 250, 245, 0.82);
+}
+
+.intro-overlay__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tlec-white);
+  background-color: rgba(20, 29, 18, 0.58);
+  border: 1px solid rgba(252, 250, 245, 0.28);
+  border-radius: var(--radius-sharp);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth);
+}
+
+.intro-btn:hover {
+  background-color: rgba(109, 159, 31, 0.85);
+  border-color: var(--tlec-green-300);
+}
+
+.intro-btn--skip {
+  background-color: rgba(252, 250, 245, 0.14);
+  border-color: rgba(252, 250, 245, 0.5);
+}
+
+.intro-overlay__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: rgba(252, 250, 245, 0.18);
+  z-index: 3;
+}
+
+.intro-overlay__progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--tlec-green-400), var(--tlec-sun));
+  transition: width 150ms linear;
+}
+
+@media (max-width: 600px) {
+  .intro-overlay__brand-label {
+    width: 100%;
+    font-size: 0.72rem;
+  }
+
+  .intro-overlay__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .intro-btn {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.75rem;
+  }
+}

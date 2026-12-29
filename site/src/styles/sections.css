@@ -1,0 +1,632 @@
+/* ==========================================================================
+   TLEC — Secciones de Inicio (100% Pantalla Completa en Móvil y Escritorio)
+   ========================================================================== */
+
+.screen-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + clamp(1.75rem, 4vh, 3.25rem));
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* ==========================================================================
+   01. HERO — Praderas al amanecer (puente directo con el cierre del video)
+   ========================================================================== */
+.hero {
+  background-color: var(--tlec-forest-950);
+  color: var(--tlec-white);
+  justify-content: space-between;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.01);
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 29, 18, 0.64) 0%,
+    rgba(20, 29, 18, 0.42) 44%,
+    rgba(20, 29, 18, 0.84) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  margin-block: auto;
+  max-width: 780px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--tlec-white);
+  margin-bottom: 1.4rem;
+}
+
+.hero__lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.65;
+  color: rgba(252, 250, 245, 0.86);
+  max-width: 60ch;
+  margin-bottom: 2.25rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero__bottom {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(252, 250, 245, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: rgba(252, 250, 245, 0.78);
+}
+
+.hero__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tlec-green-200);
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 220ms var(--ease-smooth), color 220ms var(--ease-smooth);
+}
+
+.hero__replay:hover {
+  color: var(--tlec-white);
+  border-bottom-color: var(--tlec-white);
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(252, 250, 245, 0.76);
+}
+
+.hero__scroll:hover {
+  color: var(--tlec-white);
+}
+
+/* ==========================================================================
+   02. PROPÓSITO — Papel Kraft Reciclado (Identidad tarjeta de presentación)
+   ========================================================================== */
+.purpose {
+  background-color: var(--tlec-kraft-200);
+  background-image:
+    radial-gradient(rgba(119, 96, 66, 0.09) 1px, transparent 0),
+    linear-gradient(135deg, rgba(239, 230, 213, 0.55) 0%, rgba(207, 192, 165, 0.35) 100%);
+  background-size: 22px 22px, 100% 100%;
+  color: var(--tlec-ink-950);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .split-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.section-body {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.7;
+  max-width: 56ch;
+}
+
+.purpose__body {
+  color: var(--tlec-ink-700);
+  margin-bottom: 2rem;
+}
+
+.purpose__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  border-top: 1px solid rgba(23, 26, 21, 0.16);
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 560px) {
+  .purpose__pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pillar__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+  margin-bottom: 0.35rem;
+}
+
+.pillar__text {
+  font-size: 0.94rem;
+  color: var(--tlec-ink-700);
+  line-height: 1.55;
+}
+
+.editorial-frame {
+  position: relative;
+  border: 1px solid rgba(23, 26, 21, 0.16);
+  background-color: var(--tlec-kraft-100);
+  padding: clamp(0.65rem, 1.5vw, 1rem);
+}
+
+.editorial-frame__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   03. EL DESAFÍO — Tinta Grafito / Carbón (Residuos Electrónicos RAEE)
+   ========================================================================== */
+.challenge {
+  background-color: var(--tlec-ink-950);
+  color: var(--tlec-ivory);
+}
+
+.challenge__body {
+  color: rgba(246, 242, 233, 0.8);
+  margin-bottom: 2rem;
+}
+
+.challenge__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.14);
+  padding-top: 1.5rem;
+}
+
+.challenge__item {
+  padding-left: 1rem;
+  border-left: 2px solid var(--tlec-green-400);
+  font-size: 0.98rem;
+  color: rgba(246, 242, 233, 0.88);
+}
+
+.challenge__media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.challenge__photo-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid rgba(246, 242, 233, 0.14);
+}
+
+.challenge__photo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.challenge__photo-sub {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid rgba(246, 242, 233, 0.14);
+  filter: contrast(1.04);
+}
+
+.challenge__note {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgba(246, 242, 233, 0.14);
+  background-color: var(--tlec-ink-900);
+  display: flex;
+  align-items: center;
+}
+
+.challenge__note-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(246, 242, 233, 0.86);
+}
+
+/* ==========================================================================
+   04. MODELO CIRCULAR — Verde Bosque TLEC (Identidad verde del logo)
+   ========================================================================== */
+.cycle {
+  background-color: var(--tlec-forest-800);
+  background-image: linear-gradient(160deg, #284015 0%, #1d2e11 100%);
+  color: var(--tlec-ivory);
+}
+
+.cycle__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
+}
+
+@media (min-width: 900px) {
+  .cycle__header {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.cycle__lead {
+  color: rgba(246, 242, 233, 0.82);
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.cycle__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .cycle__layout {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.cycle__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(246, 242, 233, 0.18);
+  border-left: 1px solid rgba(246, 242, 233, 0.18);
+}
+
+@media (min-width: 640px) {
+  .cycle__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cycle-step {
+  padding: clamp(1.35rem, 2.6vw, 1.95rem);
+  border-right: 1px solid rgba(246, 242, 233, 0.18);
+  border-bottom: 1px solid rgba(246, 242, 233, 0.18);
+  background-color: rgba(20, 29, 18, 0.24);
+  transition: background-color 260ms var(--ease-smooth);
+}
+
+.cycle-step:hover {
+  background-color: rgba(20, 29, 18, 0.48);
+}
+
+.cycle-step__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--tlec-white);
+  margin-bottom: 0.55rem;
+}
+
+.cycle-step__desc {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: rgba(246, 242, 233, 0.8);
+}
+
+.cycle__visual {
+  border: 1px solid rgba(246, 242, 233, 0.18);
+  background-color: #141713;
+  overflow: hidden;
+}
+
+.cycle__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cycle__caption {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.14);
+  font-size: 0.88rem;
+  color: rgba(246, 242, 233, 0.78);
+}
+
+/* ==========================================================================
+   05. CIERRE, CONTACTO Y FOOTER COMPLETO (Marfil Natural · 100dvh)
+   ========================================================================== */
+.closing {
+  background-color: var(--tlec-ivory);
+  color: var(--tlec-ink-950);
+  justify-content: space-between;
+  padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+}
+
+.closing__main {
+  margin-block: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+  padding-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+@media (min-width: 960px) {
+  .closing__main {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.closing__body {
+  color: var(--tlec-ink-700);
+  margin-bottom: 1.85rem;
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.closing__card {
+  background-color: var(--tlec-kraft-200);
+  border: 1px solid rgba(23, 26, 21, 0.16);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.closing__card-logo {
+  height: 40px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.closing__card-logo .logo-ink {
+  fill: var(--tlec-ink-950);
+}
+
+.closing__card-logo .logo-green {
+  fill: var(--tlec-green-500);
+}
+
+.closing__card-tagline {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tlec-ink-700);
+  margin-bottom: 1.4rem;
+}
+
+.closing__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(23, 26, 21, 0.16);
+  padding-top: 1.25rem;
+}
+
+.closing__detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.94rem;
+}
+
+.closing__detail-label {
+  font-size: 0.85rem;
+  color: var(--tlec-ink-500);
+}
+
+.closing__detail-value {
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+}
+
+/* Footer estructurado: Mapa del sitio + Redes + Legales + Crédito Aracorn */
+.site-footer {
+  border-top: 1px solid rgba(23, 26, 21, 0.16);
+  padding-top: clamp(1.5rem, 3vh, 2.25rem);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(23, 26, 21, 0.12);
+}
+
+@media (min-width: 720px) {
+  .site-footer__grid {
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.site-footer__brand-text {
+  font-size: 0.9rem;
+  color: var(--tlec-ink-700);
+  max-width: 34ch;
+  margin-top: 0.65rem;
+  line-height: 1.55;
+}
+
+.site-footer__logo {
+  height: 30px;
+  width: auto;
+}
+
+.site-footer__logo .logo-ink {
+  fill: var(--tlec-ink-950);
+}
+
+.site-footer__logo .logo-green {
+  fill: var(--tlec-green-500);
+}
+
+.site-footer__heading {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+  margin-bottom: 0.85rem;
+}
+
+.site-footer__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer__sitemap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.25rem;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--tlec-ink-700);
+  transition: color 200ms var(--ease-smooth);
+}
+
+.site-footer__link:hover {
+  color: var(--tlec-green-600);
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(23, 26, 21, 0.1);
+  font-size: 0.84rem;
+  color: var(--tlec-ink-500);
+}
+
+.site-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-footer__legal-btn {
+  font-size: 0.84rem;
+  color: var(--tlec-ink-700);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
+}
+
+.site-footer__legal-btn:hover {
+  color: var(--tlec-green-600);
+  border-bottom-color: var(--tlec-green-600);
+}
+
+.site-footer__credit {
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--tlec-ink-700);
+  text-align: center;
+}
+
+.site-footer__credit strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--tlec-ink-950);
+}
+
+.site-footer__heart {
+  color: #b9382c;
+  flex-shrink: 0;
+}
+
+/* Ajustes finos para teléfonos pequeños */
+@media (max-width: 600px) {
+  .challenge__photo-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions .btn,
+  .closing__actions .btn {
+    width: 100%;
+  }
+
+  .closing__detail-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .site-footer__legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

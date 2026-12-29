@@ -1,0 +1,87 @@
+name: CI/CD — TLEC Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tlec-web-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validar código y contenedor Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos obligatorios y sintaxis JS
+        run: |
+          test -f site/index.html
+          test -f site/assets/img/tlec-logo.svg
+          test -f site/assets/video/tlec-intro.mp4
+          for f in site/src/scripts/*.js; do
+            node --check "$f"
+          done
+          echo "✓ Estructura y sintaxis JS validadas."
+
+      - name: Construir imagen Docker y ejecutar smoke test
+        run: |
+          docker build -t tlec-web:ci .
+          docker run -d --name tlec_ci_test -p 127.0.0.1:18080:8080 \
+            --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+            --tmpfs /tmp:size=16m,noexec,nosuid \
+            --tmpfs /var/cache/nginx:size=32m,noexec,nosuid \
+            tlec-web:ci
+          sleep 3
+          curl -fsSI http://127.0.0.1:18080/
+          curl -fsSI http://127.0.0.1:18080/src/styles/tokens.css
+          curl -fsSI http://127.0.0.1:18080/src/scripts/main.js
+          curl -fsSI -H "Range: bytes=0-1023" http://127.0.0.1:18080/assets/video/tlec-intro.mp4
+          post_code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:18080/)
+          test "$post_code" = "405"
+          docker rm -f tlec_ci_test
+          echo "✓ Contenedor endurecido y endpoints validados."
+
+  deploy:
+    name: Desplegar en VPS vía Tailscale
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Conectar de forma efímera a Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Ejecutar despliegue restringido en VPS
+        env:
+          VPS_DEPLOY_SSH_KEY: ${{ secrets.VPS_DEPLOY_SSH_KEY }}
+          VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_DEPLOY_SSH_KEY" > ~/.ssh/tlec_deploy_key
+          chmod 600 ~/.ssh/tlec_deploy_key
+
+          if [ -n "${VPS_SSH_HOST_KEY:-}" ]; then
+            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
+            HOST_KEY_OPT="StrictHostKeyChecking=yes"
+          else
+            ssh-keyscan -H 100.70.40.7 >> ~/.ssh/known_hosts 2>/dev/null
+            HOST_KEY_OPT="StrictHostKeyChecking=accept-new"
+          fi
+
+          # La llave SSH en el VPS está bloqueada con command="/home/matteo_admin/tlec-web/scripts/deploy.sh"
+          ssh -i ~/.ssh/tlec_deploy_key \
+            -o BatchMode=yes \
+            -o "$HOST_KEY_OPT" \
+            -o ConnectTimeout=15 \
+            matteo_admin@100.70.40.7
