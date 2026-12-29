@@ -24,10 +24,9 @@ Cada `push` a `main` ejecuta automáticamente:
 ### Secrets requeridos en GitHub (`Settings → Secrets and variables → Actions`)
 | Secret | Descripción |
 | :--- | :--- |
-| `TS_OAUTH_CLIENT_ID` | Client ID de un OAuth Client de Tailscale con permiso `auth_keys` (write) asociado a `tag:ci`. |
-| `TS_OAUTH_SECRET` | Client Secret del mismo OAuth Client de Tailscale. |
+| `TS_OAUTH_CLIENT_ID` y `TS_OAUTH_SECRET` *(o `TS_AUTHKEY`)* | Credenciales de Tailscale: OAuth Client con permiso `auth_keys` (write) en `tag:ci`, o bien una Auth Key efímera reutilizable en `TS_AUTHKEY`. |
 | `VPS_DEPLOY_SSH_KEY` | Clave privada exclusiva de despliegue (`~/.ssh/tlec_gh_deploy_ed25519`), bloqueada en el VPS con `forced-command`. |
-| `VPS_SSH_HOST_KEY` *(opcional pero recomendado)* | Salida de `ssh-keyscan 100.70.40.7` para fijar la huella SSH del VPS. |
+| `VPS_SSH_HOST_KEY` *(opcional pero recomendado)* | Salida de `ssh-keyscan -t ed25519 100.70.40.7` para fijar la huella SSH del VPS. |
 
 ## Migración al hosting final (`www.tlec.cl`)
 1. Si migras a **hosting tradicional (cPanel / Apache / Nginx)**: sube únicamente el contenido de `site/` a `public_html/`.

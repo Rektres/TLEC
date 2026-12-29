@@ -53,29 +53,63 @@ jobs:
     needs: validate
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
-      - name: Conectar de forma efímera a Tailscale
+      - name: Verificar secrets de despliegue
+        id: check_secrets
+        env:
+          TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+          VPS_DEPLOY_SSH_KEY: ${{ secrets.VPS_DEPLOY_SSH_KEY }}
+        run: |
+          AUTH_MODE="none"
+          if [ -n "$TS_OAUTH_CLIENT_ID" ] && [ -n "$TS_OAUTH_SECRET" ]; then
+            AUTH_MODE="oauth"
+          elif [ -n "$TS_AUTHKEY" ]; then
+            AUTH_MODE="authkey"
+          fi
+
+          if [ "$AUTH_MODE" != "none" ] && [ -n "$VPS_DEPLOY_SSH_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "auth_mode=$AUTH_MODE" >> "$GITHUB_OUTPUT"
+            echo "✓ Secrets configurados (modo Tailscale: $AUTH_MODE). Iniciando despliegue en VPS."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "auth_mode=none" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Secrets de despliegue pendientes::Faltan secrets en GitHub Actions para desplegar al VPS (requiere VPS_DEPLOY_SSH_KEY y TS_OAUTH_CLIENT_ID + TS_OAUTH_SECRET o TS_AUTHKEY)."
+          fi
+
+      - name: Conectar de forma efímera a Tailscale (OAuth)
+        if: steps.check_secrets.outputs.ready == 'true' && steps.check_secrets.outputs.auth_mode == 'oauth'
         uses: tailscale/github-action@v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
+      - name: Conectar de forma efímera a Tailscale (Auth Key)
+        if: steps.check_secrets.outputs.ready == 'true' && steps.check_secrets.outputs.auth_mode == 'authkey'
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
       - name: Ejecutar despliegue restringido en VPS
+        if: steps.check_secrets.outputs.ready == 'true'
         env:
           VPS_DEPLOY_SSH_KEY: ${{ secrets.VPS_DEPLOY_SSH_KEY }}
           VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
         run: |
           install -d -m 700 ~/.ssh
-          printf '%s\n' "$VPS_DEPLOY_SSH_KEY" > ~/.ssh/tlec_deploy_key
+          printf '%s\n' "$VPS_DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/tlec_deploy_key
           chmod 600 ~/.ssh/tlec_deploy_key
 
           if [ -n "${VPS_SSH_HOST_KEY:-}" ]; then
-            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
+            printf '%s\n' "$VPS_SSH_HOST_KEY" | tr -d '\r' > ~/.ssh/known_hosts
             HOST_KEY_OPT="StrictHostKeyChecking=yes"
           else
-            ssh-keyscan -H 100.70.40.7 >> ~/.ssh/known_hosts 2>/dev/null
+            ssh-keyscan -t ed25519 100.70.40.7 >> ~/.ssh/known_hosts 2>/dev/null
             HOST_KEY_OPT="StrictHostKeyChecking=accept-new"
           fi
 
@@ -83,5 +117,6 @@ jobs:
           ssh -i ~/.ssh/tlec_deploy_key \
             -o BatchMode=yes \
             -o "$HOST_KEY_OPT" \
-            -o ConnectTimeout=15 \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=10 \
             matteo_admin@100.70.40.7
